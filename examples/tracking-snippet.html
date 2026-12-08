@@ -1,0 +1,36 @@
+<!-- Matomo tracking snippet (adblocker-friendly variant) -->
+<!-- Replace the three values marked "CHANGE ME" and paste before </head>. -->
+<script>
+	var _paq = window._paq = window._paq || [];
+
+	// Step 3 (recommended): nothing is sent until the visitor consents.
+	_paq.push(["requireConsent"]);
+
+	// Step 2 (required): no Beacon API, and POST instead of GET.
+	_paq.push(["disableAlwaysUseSendBeacon"]);
+	_paq.push(["setRequestMethod", "POST"]);
+
+	_paq.push(["enableHeartBeatTimer"]);
+	_paq.push(["trackPageView"]);
+	_paq.push(["enableLinkTracking"]);
+
+	(function () {
+		var u = "https://metrics.example.com/";              // CHANGE ME: your Matomo URL
+		_paq.push(["setTrackerUrl", u + "collect.php"]);     // CHANGE ME: your endpoint name (Step 1)
+		_paq.push(["setSiteId", "1"]);                       // CHANGE ME: your site ID in Matomo
+		var d = document, g = d.createElement("script"), s = d.getElementsByTagName("script")[0];
+		g.async = true;
+		g.src = u + "collect.js";                            // CHANGE ME: your endpoint name (Step 1)
+		s.parentNode.insertBefore(g, s);
+	})();
+</script>
+
+<!--
+	Call this when the visitor accepts your consent banner:
+
+		_paq.push(["rememberConsentGiven"]);
+
+	And this if they withdraw it later:
+
+		_paq.push(["forgetConsentGiven"]);
+-->

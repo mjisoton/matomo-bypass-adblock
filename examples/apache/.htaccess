@@ -1,0 +1,13 @@
+# Place this file in the root of your Matomo installation (next to matomo.js).
+#
+# Requests for "collect.js" and "collect.php" are served by the real Matomo
+# files, so you don't have to rename anything inside Matomo (and upgrades keep
+# working). Replace "collect" with a name of your own choosing, and use the
+# same name in the tracking snippet.
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	RewriteRule ^collect\.js$  matomo.js  [L]
+	RewriteRule ^collect\.php$ matomo.php [L]
+</IfModule>
